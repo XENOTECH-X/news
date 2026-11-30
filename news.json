@@ -1,0 +1,15 @@
+[
+  {
+    "title": "Server is back up",
+    "date": "Nov 30",
+    "text": "Line one\nLine two\nhttps://links-are-clickable.com",
+    "img": "photo.png"
+  },
+  {
+    "text": "Just text, no title or image needed."
+  },
+  {
+    "title": "Multiple pics",
+    "imgs": ["a.png", "b.png"]
+  }
+]
