@@ -2,7 +2,6 @@
   {
     "title": "Budget Gaming PC For Sale!",
     "text": "Price is 500$ willing to negotiate.\nSpecs, I5 4690S, GTX 1060 6GB, 16GB RAM, 512GB SSD\nFor more info text me at 517-375-6737",
-    "img": "photo1.png",
-    "img": "photo2.png"
+    "imgs": ["a.png", "b.png"]
   }
 ]
