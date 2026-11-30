@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><title>News</title>
+<style>
+*{box-sizing:border-box}
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+::-webkit-scrollbar{display:none}
+body{overflow-x:hidden;margin:0;min-height:100vh;background-color:#4a3524;background-image:radial-gradient(ellipse at center,#0000 35%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(0deg,#0000 0 148px,rgba(0,0,0,.45) 148px 150px),url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='w' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.008 .45' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2 0 0 0 0 .12 0 0 0 0 .06 0 0 0 1 -.3'/></filter><rect width='100%' height='100%' filter='url(%23w)'/></svg>");background-attachment:fixed;padding:24px 12px;font:26px "Patrick Hand","Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#1a2a6c}
+#fitbox{position:relative;margin:0 auto}
+#fit{position:absolute;left:0;top:0;width:780px;transform-origin:0 0}
+#paper{perspective:2600px;width:780px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+#sheet{display:grid;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.05,.25,1)}
+
+.face{grid-area:1/1;position:relative;height:1010px;display:flex;flex-direction:column;padding:30px 0 50px;background:linear-gradient(#fdfdf6,#fdfdf6) 0 0/100% 78px no-repeat,repeating-linear-gradient(#0000 0 33.5px,#a8cce8 33.5px 35.5px) 0 12px,#fdfdf6;backface-visibility:hidden;-webkit-backface-visibility:hidden;--hx:30px;-webkit-mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);mask-composite:intersect}
+.face:after{content:"";position:absolute;left:78px;top:0;bottom:0;width:2px;background:#e57373;pointer-events:none}
+.back{--hx:calc(100% - 30px);transform:rotateY(180deg)}
+.back:after{left:auto;right:78px}
+
+.topbar{text-align:center;height:88.5px;flex:none;padding:0 30px 0 100px}
+.back .topbar{padding:0 100px 0 30px}
+.topbar b{display:inline-block;font-weight:normal;font-size:52px;line-height:1.1;padding:0 14px 2px;border-bottom:4px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px}
+
+.feed{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 30px 0 100px}
+.back .feed{padding:0 100px 0 30px}
+.status{opacity:.7;font-size:24px;line-height:35.5px}
+
+.post{margin:0 0 35.5px;padding:0}
+.post h2{margin:0;font-weight:normal;font-size:34px;line-height:35.5px;display:inline-block;border-bottom:3px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px;padding:0 10px 0 0}
+.post .date{font-size:20px;line-height:35.5px;opacity:.6}
+.post .body{font-size:26px;line-height:35.5px;word-wrap:break-word;overflow-wrap:anywhere}
+.post .body a{color:#1a2a6c;text-decoration:underline wavy #1a2a6c}
+.pics{display:flex;flex-wrap:wrap;gap:35.5px 20px;align-items:flex-start}
+.pic{display:block;overflow:hidden;border:3px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-1.5deg);background:#fff;cursor:zoom-in;flex:none;max-width:100%}
+.pic:nth-child(even){transform:rotate(1.5deg)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2) brightness(1.15)}
+.pic:hover img{filter:none}
+
+.nav{position:absolute;bottom:10px;cursor:pointer;font-size:28px;z-index:2;user-select:none}
+.nav:hover{text-decoration:underline wavy #1a2a6c}
+.prev{left:100px}.next{right:30px}
+.back .prev{left:30px}.back .next{right:100px}
+.copy{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:18px;opacity:.55;pointer-events:none;user-select:none}
+
+#measure{position:absolute;left:-9999px;top:0;width:650px;visibility:hidden;pointer-events:none}
+#lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+#lb img{max-width:100%;max-height:100%;border:3px solid #fdfdf6;border-radius:6px}
+</style></head><body>
+<div id="fitbox"><div id="fit"><div id="paper"><div id="sheet">
+<div id="fa" class="face front"><div class="topbar"><b>NEWS</b></div><div class="feed"></div><div class="nav prev">&larr; back</div><div class="nav next">next page &rarr;</div><div class="copy">&#169; Jon Stearns 2026<span class="cnt"></span></div></div>
+<div id="fb" class="face back"><div class="topbar"><b>NEWS</b></div><div class="feed"></div><div class="nav prev">&larr; back</div><div class="nav next">next page &rarr;</div><div class="copy">&#169; Jon Stearns 2026<span class="cnt"></span></div></div>
+</div></div></div></div>
+<div id="measure"></div>
+<div id="lb"><img alt=""></div>
+<script>
+// ---- EDIT HERE ----
+const REPO = "https://github.com/xenotech-x/news";
+const BRANCH = "main";            // raw.githubusercontent.com
+const CDN_REF = "main";           // jsDelivr fallback
+const JSON_PATH = "news.json";
+const IMG_DIR = "imgs";           // images live in <repo>/imgs/
+const REFRESH_MS = 60000;         // re-check for new posts every minute
+// -------------------
+/*
+ news.json can be a list, or {"posts":[...]}. Each post:
+ {
+   "title": "Server is back up",          // optional
+   "date":  "2026-11-30",                 // optional, any text works
+   "text":  "Line 1\nLine 2",             // optional, \n = new line, links are clickable
+   "img":   "photo.png",                  // optional, file in imgs/ (or a full https:// URL)
+   "imgs":  ["a.png","b.png"]             // optional, several pictures
+ }
+ Newest first = put new posts at the TOP of the file.
+ Posts fill a page, then spill onto the next page. Pages are only made when needed.
+*/
+const slug = u => String(u).trim().split("github.com/").pop().split("/").slice(0,2).join("/").replace(".git","");
+const cdn = p => `https://cdn.jsdelivr.net/gh/${slug(REPO)}@${CDN_REF}/${p}`;
+const raw = p => `https://raw.githubusercontent.com/${slug(REPO)}/refs/heads/${BRANCH}/${p}`;
+const $ = id => document.getElementById(id);
+const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const LINE = 35.5, GAP = 35.5;
+
+async function getJSON(){
+  for(const u of [raw(JSON_PATH),cdn(JSON_PATH)]){
+    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok)return await r.json()}catch{}
+  }
+  throw new Error("fail");
+}
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,"<br>");
+const namesOf = p => [].concat(p.img||[],p.imgs||[]).filter(Boolean);
+
+// preload images so we know their size before laying out pages
+const loading = new Map(), ready = new Map();
+function preload(name){
+  if(loading.has(name)) return loading.get(name);
+  const urls = /^https?:\/\//i.test(name) ? [name] : [raw(IMG_DIR+"/"+name), cdn(IMG_DIR+"/"+name)];
+  const pr = (async()=>{
+    for(const u of urls){
+      const r = await new Promise(res=>{const im=new Image();im.onload=()=>res({src:u,w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res(null);im.src=u});
+      if(r&&r.w){ready.set(name,r);return r}
+    }
+    ready.set(name,null);return null;
+  })();
+  loading.set(name,pr);return pr;
+}
+
+function buildPost(p){
+  const d = document.createElement("div"); d.className="post";
+  let h = "";
+  if(p.title) h += `<h2>${esc(p.title)}</h2>`;
+  if(p.date) h += `<div class="date">${esc(p.date)}</div>`;
+  if(p.text) h += `<div class="body">${linkify(p.text)}</div>`;
+  d.innerHTML = h;
+  const list = namesOf(p).map(n=>ready.get(n)).filter(Boolean);
+  if(list.length){
+    const w = document.createElement("div"); w.className="pics";
+    list.forEach(info=>{
+      const a = document.createElement("a"); a.className="pic";
+      const pw = Math.min(300, info.w);
+      const ph = Math.min(420, pw*info.h/info.w);
+      a.style.width = pw+"px";
+      a.style.height = Math.max(1,Math.round(ph/LINE))*LINE+"px"; // keep text on the ruled lines
+      const im = document.createElement("img"); im.alt=""; im.src=info.src;
+      a.appendChild(im);
+      a.onclick=()=>{const lb=$("lb");lb.firstElementChild.src=info.src;lb.style.display="flex"};
+      w.appendChild(a);
+    });
+    d.appendChild(w);
+  }
+  return d;
+}
+
+// ---- pages ----
+const mk = el => ({el,feed:el.querySelector(".feed"),prev:el.querySelector(".prev"),next:el.querySelector(".next"),cnt:el.querySelector(".cnt")});
+const faces = [mk($("fa")), mk($("fb"))];
+let posts=[], pages=[[]], cur=0, vis=0, ang=0, busy=false, statusText="loading...", last="";
+
+function fill(f,i){
+  const pg = pages[i]||[];
+  f.feed.innerHTML=""; f.feed.scrollTop=0;
+  if(!pg.length) f.feed.innerHTML = `<div class="status">${esc(statusText||"nothing yet.")}</div>`;
+  pg.forEach(p=>f.feed.appendChild(buildPost(p)));
+  f.prev.style.display = i>0 ? "" : "none";
+  f.next.style.display = i<pages.length-1 ? "" : "none";
+  f.cnt.textContent = pages.length>1 ? `  -  page ${i+1} of ${pages.length}` : "";
+}
+const draw = () => fill(faces[vis],cur);
+
+async function paginate(){
+  await Promise.all(posts.flatMap(namesOf).map(preload));
+  if(document.fonts) await document.fonts.ready;
+  const m = $("measure"), cap = faces[0].feed.clientHeight;
+  pages = [[]]; let used = 0;
+  posts.forEach(p=>{
+    m.innerHTML=""; const el=buildPost(p); m.appendChild(el);
+    const h = el.offsetHeight;
+    if(used>0 && used+h>cap){pages.push([]);used=0}
+    pages[pages.length-1].push(p); used += h+GAP;
+  });
+  m.innerHTML="";
+  if(cur>pages.length-1) cur=pages.length-1;
+  draw();
+}
+
+function go(d){
+  const n = cur+d;
+  if(busy||n<0||n>=pages.length) return;
+  busy=true;
+  fill(faces[1-vis],n);                 // put the next page on the hidden side
+  ang-=180; $("sheet").style.transform="rotateY("+ang+"deg)"; // always same direction
+  vis=1-vis; cur=n;
+  setTimeout(()=>busy=false,900);
+}
+faces.forEach(f=>{f.prev.onclick=()=>go(-1);f.next.onclick=()=>go(1)});
+addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight")go(1);
+  else if(e.key==="ArrowLeft")go(-1);
+  else if(e.key==="Escape")$("lb").style.display="none";
+});
+$("lb").onclick=()=>{$("lb").style.display="none"};
+
+async function refresh(){
+  try{
+    const d = await getJSON();
+    const list = Array.isArray(d) ? d : (d.posts||[]);
+    const sig = JSON.stringify(list);
+    if(sig===last) return;
+    last = sig; posts = list; statusText="";
+    await paginate();
+  }catch(e){
+    if(!last){statusText="Failed to load news.json";pages=[[]];draw()}
+  }
+}
+
+// scale the whole sheet so all of it fits on screen
+function fit(){
+  const f=$("fit"),H=f.offsetHeight,W=780;
+  const s=Math.min((innerWidth-24)/W,(innerHeight-48)/H,1.3);
+  f.style.transform="scale("+s+")";
+  $("fitbox").style.width=W*s+"px";$("fitbox").style.height=H*s+"px";
+}
+new ResizeObserver(fit).observe($("fit"));
+addEventListener("resize",fit);
+document.fonts&&document.fonts.ready.then(()=>{fit();if(last)paginate()});
+fit(); draw(); refresh(); setInterval(refresh,REFRESH_MS);
+</script></body></html>
