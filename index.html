@@ -33,7 +33,7 @@ body{overflow-x:hidden;margin:0;min-height:100vh;background-color:#4a3524;backgr
 .pics{display:flex;flex-wrap:wrap;gap:35.5px 20px;align-items:flex-start}
 .pic{display:block;overflow:hidden;border:3px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-1.5deg);background:#fff;cursor:zoom-in;flex:none;max-width:100%}
 .pic:nth-child(even){transform:rotate(1.5deg)}
-.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.02)}
 
 .nav{position:absolute;bottom:10px;cursor:pointer;font-size:28px;z-index:2;user-select:none}
 .nav:hover{text-decoration:underline wavy #1a2a6c}
@@ -90,13 +90,31 @@ const namesOf = p => [].concat(p.img||[],p.imgs||[]).filter(Boolean);
 
 // preload images so we know their size before laying out pages
 const loading = new Map(), ready = new Map();
+const loadImg = (u,cors)=>new Promise(res=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+// shrink big photos ourselves in steps (smooth), so the browser never has to squash a huge image into a tiny box (that's what looks pixelated)
+async function makeThumb(im){
+  const dw = Math.min(300,im.naturalWidth)*2;
+  if(im.naturalWidth<=dw) return null;
+  let src=im, cw=im.naturalWidth, ch=im.naturalHeight;
+  const th = Math.round(dw*ch/cw);
+  while(cw/2>dw){
+    const c=document.createElement("canvas"); c.width=cw=Math.round(cw/2); c.height=ch=Math.round(ch/2);
+    const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(src,0,0,cw,ch); src=c;
+  }
+  const c=document.createElement("canvas"); c.width=dw; c.height=th;
+  const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(src,0,0,dw,th);
+  const b=await new Promise(r=>c.toBlob(r,"image/png"));
+  return b?URL.createObjectURL(b):null;
+}
 function preload(name){
   if(loading.has(name)) return loading.get(name);
   const urls = /^https?:\/\//i.test(name) ? [name] : [raw(IMG_DIR+"/"+name), cdn(IMG_DIR+"/"+name)];
   const pr = (async()=>{
     for(const u of urls){
-      const r = await new Promise(res=>{const im=new Image();im.onload=()=>res({src:u,w:im.naturalWidth,h:im.naturalHeight});im.onerror=()=>res(null);im.src=u});
-      if(r&&r.w){ready.set(name,r);return r}
+      let im = await loadImg(u,true), thumb=null;
+      if(im){ try{thumb=await makeThumb(im)}catch{} }
+      else im = await loadImg(u,false);      // no CORS: still show it, just unscaled
+      if(im&&im.naturalWidth){const r={src:u,thumb:thumb||u,w:im.naturalWidth,h:im.naturalHeight};ready.set(name,r);return r}
     }
     ready.set(name,null);return null;
   })();
@@ -119,7 +137,7 @@ function buildPost(p){
       const ph = Math.min(420, pw*info.h/info.w);
       a.style.width = pw+"px";
       a.style.height = Math.max(1,Math.round(ph/LINE))*LINE+"px"; // keep text on the ruled lines
-      const im = document.createElement("img"); im.alt=""; im.src=info.src;
+      const im = document.createElement("img"); im.alt=""; im.src=info.thumb;
       a.appendChild(im);
       a.onclick=()=>{const lb=$("lb");lb.firstElementChild.src=info.src;lb.style.display="flex"};
       w.appendChild(a);
@@ -148,7 +166,7 @@ const draw = () => fill(faces[vis],cur);
 async function paginate(){
   await Promise.all(posts.flatMap(namesOf).map(preload));
   if(document.fonts) await document.fonts.ready;
-  const m = $("measure"), cap = faces[0].feed.clientHeight;
+  const m = $("measure"), cap = 1010-30-88.5-50; // page height minus padding and header
   pages = [[]]; let used = 0;
   posts.forEach(p=>{
     m.innerHTML=""; const el=buildPost(p); m.appendChild(el);
@@ -193,9 +211,11 @@ async function refresh(){
 
 // scale the whole sheet so all of it fits on screen
 function fit(){
-  const f=$("fit"),H=f.offsetHeight,W=780;
+  const f=$("fit"),H=1010,W=780;
   const s=Math.min((innerWidth-24)/W,(innerHeight-48)/H,1.3);
-  f.style.transform="scale("+s+")";
+  // zoom re-renders everything at the real size (sharp); transform:scale would shrink a flat bitmap (blurry)
+  if(CSS.supports("zoom","1")){f.style.zoom=s;f.style.transform=""}
+  else f.style.transform="scale("+s+")";
   $("fitbox").style.width=W*s+"px";$("fitbox").style.height=H*s+"px";
 }
 new ResizeObserver(fit).observe($("fit"));
