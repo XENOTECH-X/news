@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><title>News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet"><title>The Last Stand</title>
 <style>
 *{box-sizing:border-box}
 html,body{scrollbar-width:none;-ms-overflow-style:none}
@@ -11,215 +11,371 @@ body{overflow-x:hidden;margin:0;min-height:100vh;background-color:#4a3524;backgr
 #fit{position:absolute;left:0;top:0;width:780px;transform-origin:0 0}
 #paper{perspective:2600px;width:780px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
 #sheet{display:grid;position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.5,.05,.25,1)}
-
-.face{grid-area:1/1;position:relative;height:1010px;display:flex;flex-direction:column;padding:30px 0 50px;background:linear-gradient(#fdfdf6,#fdfdf6) 0 0/100% 78px no-repeat,repeating-linear-gradient(#0000 0 33.5px,#a8cce8 33.5px 35.5px) 0 12px,#fdfdf6;backface-visibility:hidden;-webkit-backface-visibility:hidden;--hx:30px;-webkit-mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);mask-composite:intersect}
-.face:after{content:"";position:absolute;left:78px;top:0;bottom:0;width:2px;background:#e57373;pointer-events:none}
-.back{--hx:calc(100% - 30px);transform:rotateY(180deg)}
+.face{grid-area:1/1;position:relative;min-height:1010px;padding:30px 30px 50px 100px;background:linear-gradient(#fdfdf6,#fdfdf6) 0 0/100% 78px no-repeat,repeating-linear-gradient(#0000 0 33.5px,#a8cce8 33.5px 35.5px) 0 12px,#fdfdf6;backface-visibility:hidden;-webkit-backface-visibility:hidden;--hx:30px;-webkit-mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);-webkit-mask-composite:source-in;mask:radial-gradient(circle at var(--hx) 12%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 50%,#0000 12px,#000 13px),radial-gradient(circle at var(--hx) 88%,#0000 12px,#000 13px);mask-composite:intersect}
+.face:after{content:"";position:absolute;left:78px;top:0;bottom:0;width:2px;background:#e57373}
+.back{--hx:calc(100% - 30px);transform:rotateY(180deg);padding:30px 100px 50px 30px}
 .back:after{left:auto;right:78px}
-
-.topbar{text-align:center;height:88.5px;flex:none;padding:0 30px 0 100px}
-.back .topbar{padding:0 100px 0 30px}
-.topbar b{display:inline-block;font-weight:normal;font-size:52px;line-height:1.1;padding:0 14px 2px;border-bottom:4px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px}
-
-.feed{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:0 30px 0 100px}
-.back .feed{padding:0 100px 0 30px}
-.status{opacity:.7;font-size:24px;line-height:35.5px}
-
-.post{margin:0 0 35.5px;padding:0}
-.post h2{margin:0;font-weight:normal;font-size:34px;line-height:35.5px;display:inline-block;border-bottom:3px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px;padding:0 10px 0 0}
-.post .date{font-size:20px;line-height:35.5px;opacity:.6}
-.post .body{font-size:26px;line-height:35.5px;word-wrap:break-word;overflow-wrap:anywhere}
-.post .body a{color:#1a2a6c;text-decoration:underline wavy #1a2a6c}
-.pics{display:flex;flex-wrap:wrap;gap:35.5px 20px;align-items:flex-start}
-.pic{display:block;overflow:hidden;border:3px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-1.5deg);background:#fff;cursor:zoom-in;flex:none;max-width:100%}
-.pic:nth-child(even){transform:rotate(1.5deg)}
-.pic img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(1.02)}
-
-.nav{position:absolute;bottom:10px;cursor:pointer;font-size:28px;z-index:2;user-select:none}
-.nav:hover{text-decoration:underline wavy #1a2a6c}
-.prev{left:100px}.next{right:30px}
-.back .prev{left:30px}.back .next{right:100px}
-.copy{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:18px;opacity:.55;pointer-events:none;user-select:none}
-
-#measure{position:absolute;left:-9999px;top:0;width:650px;visibility:hidden;pointer-events:none}
+#topbar,.ph{text-align:center;margin-bottom:18px}
+#topbar i{display:none}
+#topbar b,.pt{display:inline-block;font-weight:normal;font-size:52px;line-height:1.1;padding:0 14px 2px;border-bottom:4px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px}
+#cab{text-align:left}
+#live{text-align:left;margin:0}
+#live .hd{font-size:24px;opacity:.7}
+#live .folder{padding:3px 0}
+#live .folder b{font-size:26px}
+#oldlist{text-align:left;display:none}
+#old{text-align:center;margin-top:36px}
+#old b{display:inline-block;font-weight:normal;font-size:44px;line-height:1.1;padding:0 14px 2px;border-bottom:4px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px}
+.folder{display:flex;align-items:center;gap:22px;padding:12px 0;cursor:pointer;color:#1a2a6c}
+.folder .pic{display:block;width:200px;max-width:42%;aspect-ratio:16/10;overflow:hidden;border:3px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-1.5deg);background:#fff;flex:none}
+.folder .pic img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,2.5));filter:grayscale(1) contrast(1.35) brightness(1.5)}
+.folder:nth-child(even) .pic{transform:rotate(1.5deg)}
+.folder:hover .pic img{filter:none}
+.folder b{flex:1;font-weight:normal;font-size:34px;line-height:1.1}
+.folder b:before{content:"\2192  "}
+.folder:hover b{text-decoration:underline wavy #1a2a6c}
+#back{position:absolute;left:30px;bottom:10px;cursor:pointer;font-size:28px}
+#copy,#bcopy{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:18px;opacity:.55;pointer-events:none;user-select:none}
+#oldbtn{position:absolute;right:30px;bottom:10px;margin:0;padding:0 0 2px 14px}
+#oldbtn:before{content:none}
+#oldbtn:after{content:"  \2192"}
+#back:hover,.chatlink:hover{text-decoration:underline wavy #1a2a6c}
+.chatlink{margin:-4px 0 6px 0;padding-left:26px;font-size:28px;cursor:pointer;color:#1a2a6c}
+.chatlink:before{content:"\2192  "}
+#peerpage.nw #back{left:auto;right:100px}
+#newsbtn{position:absolute;left:100px;bottom:10px;margin:0;padding:0 0 2px}
+#newsbtn:before{content:"\2190  "}
+#news{display:none;height:820px;overflow-y:auto;scrollbar-width:none;text-align:left}
+#news .hd{font-size:24px;opacity:.7;line-height:35.5px}
+.np{margin:0 0 35.5px}
+.np h2{margin:0;font-weight:normal;font-size:34px;line-height:35.5px;display:inline-block;border-bottom:3px solid #1a2a6c;border-radius:4px 40px 6px 30px/30px 6px 40px 4px;padding:0 10px 0 0}
+.np .date{font-size:20px;line-height:35.5px;opacity:.6}
+.np .body{font-size:26px;line-height:35.5px;overflow-wrap:anywhere}
+.np .body a{color:#1a2a6c;text-decoration:underline wavy #1a2a6c}
+.npics{display:flex;flex-wrap:wrap;gap:20px;padding-top:8px}
+.npic{display:block;width:300px;max-width:100%;height:213px;overflow:hidden;border:3px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;transform:rotate(-1.5deg);background:#fff;cursor:zoom-in}
+.npic:nth-child(even){transform:rotate(1.5deg)}
+.npic img{display:block;width:100%;height:100%;object-fit:cover}
+.npic video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 #lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:30;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
 #lb img{max-width:100%;max-height:100%;border:3px solid #fdfdf6;border-radius:6px}
+#modal{display:none;position:fixed;inset:0;background:#000;flex-direction:column;z-index:9}
+button{background:none;color:#1a2a6c;border:2px solid #1a2a6c;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;font:22px "Patrick Hand","Segoe Print","Comic Sans MS",cursive;padding:0 14px;cursor:pointer}
+button:hover{background:#1a2a6c;color:#fdfdf6}
+#zoom{position:fixed;z-index:20;overflow:hidden;background:#000;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease,opacity .35s ease,border-radius .6s ease}
+#zoom img{display:block;width:100%;height:100%;object-fit:cover}
+#zoom .ld{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:40px;color:#fdfdf6;font:48px "Patrick Hand","Segoe Print","Comic Sans MS",cursive;text-shadow:0 2px 8px #000,0 0 18px #000;background:rgba(0,0,0,.35)}
+#zoom.plain{background:#000}
+iframe{flex:1;border:0;width:100%;background:#fff}
 </style></head><body>
-<div id="fitbox"><div id="fit"><div id="paper"><div id="sheet">
-<div id="fa" class="face front"><div class="topbar"><b>JS NEWS</b></div><div class="feed"></div><div class="nav prev">&larr; back</div><div class="nav next">next page &rarr;</div><div class="copy">&#169; Jon Stearns 2026<span class="cnt"></span></div></div>
-<div id="fb" class="face back"><div class="topbar"><b>JS NEWS</b></div><div class="feed"></div><div class="nav prev">&larr; back</div><div class="nav next">next page &rarr;</div><div class="copy">&#169; Jon Stearns 2026<span class="cnt"></span></div></div>
+<div id="fitbox"><div id="fit"><div id="paper">
+<div id="sheet"><div id="main" class="face front"><div id="topbar"><i></i><b>THE LAST STAND</b></div><div id="cab"></div><div id="oldbtn" class="chatlink" style="display:none">old stuff</div><div id="newsbtn" class="chatlink">news</div><div id="copy">&#169; Jon Stearns 2026</div></div>
+<div id="peerpage" class="face back"><div id="back">← back</div><div class="ph"><span class="pt" id="pt">CHAT WITH SOMEONE</span></div><div id="live"></div><div id="oldlist"></div><div id="news"><div id="newsfeed"></div></div><div id="bcopy">&#169; Jon Stearns 2026</div></div>
 </div></div></div></div>
-<div id="measure"></div>
+<div id="modal"><iframe id="frame" allow="fullscreen; camera; microphone; clipboard-read; clipboard-write; display-capture"></iframe></div>
 <div id="lb"><img alt=""></div>
 <script>
 // ---- EDIT HERE ----
-const REPO = "https://github.com/xenotech-x/news";
-const BRANCH = "main";            // raw.githubusercontent.com
-const CDN_REF = "main";           // jsDelivr fallback
-const JSON_PATH = "news.json";
-const IMG_DIR = "imgs";           // images live in <repo>/imgs/
-const REFRESH_MS = 60000;         // re-check for new posts every minute
+// repo that holds apps.json. each site in it names its own repo.
+const INDEX_REPO = "https://github.com/xenotech-x/the-last-stand";
+const BRANCH = "main";      // raw.githubusercontent.com
+const CDN_REF = "latest";   // jsDelivr
+const CHAT_NAME = "signal"; // part of the chat site's name in apps.json (case-insensitive)
 // -------------------
-/*
- news.json can be a list, or {"posts":[...]}. Each post:
- {
-   "title": "Server is back up",          // optional
-   "date":  "2026-11-30",                 // optional, any text works
-   "text":  "Line 1\nLine 2",             // optional, \n = new line, links are clickable
-   "img":   "photo.png",                  // optional, file in imgs/ (or a full https:// URL)
-   "imgs":  ["a.png","b.png"]             // optional, several pictures
- }
- Newest first = put new posts at the TOP of the file.
- Posts fill a page, then spill onto the next page. Pages are only made when needed.
-*/
+
+// accepts https://github.com/person/repo (also .git, trailing slash, or person/repo)
 const slug = u => String(u).trim().split("github.com/").pop().split("/").slice(0,2).join("/").replace(".git","");
-const cdn = p => `https://cdn.jsdelivr.net/gh/${slug(REPO)}@${CDN_REF}/${p}`;
-const raw = p => `https://raw.githubusercontent.com/${slug(REPO)}/refs/heads/${BRANCH}/${p}`;
-const $ = id => document.getElementById(id);
-const esc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const LINE = 35.5, GAP = 35.5;
 
-async function getJSON(){
-  for(const u of [raw(JSON_PATH),cdn(JSON_PATH)]){
-    try{const r=await fetch(u+"?t="+Date.now(),{cache:"no-store"});if(r.ok)return await r.json()}catch{}
+const cdn = (repo,p) => `https://cdn.jsdelivr.net/gh/${slug(repo)}@${CDN_REF}/${p}?t=${Date.now()}`;
+const raw = (repo,p) => `https://raw.githubusercontent.com/${slug(repo)}/refs/heads/${BRANCH}/${p}?t=${Date.now()}`;
+
+// raw github first (fresh), jsDelivr if that fails
+async function get(repo,path){
+  for(const u of [raw(repo,path),cdn(repo,path)]){
+    try{const r=await fetch(u,{cache:"no-store"});if(r.ok)return r}catch{}
   }
-  throw new Error("fail");
+  throw new Error("could not find");
 }
-const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,"<br>");
-const namesOf = p => [].concat(p.img||[],p.imgs||[]).filter(Boolean);
 
-// preload images so we know their size before laying out pages
-const loading = new Map(), ready = new Map();
-const loadImg = (u,cors)=>new Promise(res=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
-// shrink big photos ourselves in steps (smooth), so the browser never has to squash a huge image into a tiny box (that's what looks pixelated)
-async function makeThumb(im){
-  const dw = Math.min(300,im.naturalWidth)*2;
-  if(im.naturalWidth<=dw) return null;
-  let src=im, cw=im.naturalWidth, ch=im.naturalHeight;
-  const th = Math.round(dw*ch/cw);
-  while(cw/2>dw){
-    const c=document.createElement("canvas"); c.width=cw=Math.round(cw/2); c.height=ch=Math.round(ch/2);
-    const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(src,0,0,cw,ch); src=c;
+const POLY=`<script>try{localStorage.setItem('_','1');localStorage.removeItem('_')}catch(e){['localStorage','sessionStorage'].forEach(n=>{var s={};Object.defineProperty(window,n,{value:{getItem:k=>k in s?s[k]:null,setItem:(k,v)=>{s[k]=String(v)},removeItem:k=>{delete s[k]},clear:()=>{s={}}}})})}<\/script>`;
+
+const $=id=>document.getElementById(id);
+const isOld=s=>!!s.old||/\(old\)/i.test(s.name);
+const clean=n=>String(n).replace(/\s*\(old\)\s*/i," ").trim();
+const esc=t=>String(t||"").replace(/</g,"&lt;");
+let sites=[],html="";
+const isChat=s=>clean(s.name).toLowerCase().includes(CHAT_NAME.toLowerCase());
+const chatSite=()=>sites.find(s=>!isOld(s)&&isChat(s))||sites.find(s=>isOld(s)&&isChat(s));
+
+async function load(s,peerId,done,fail,quiet){
+  // quiet: load the iframe hidden (paper + background stay visible), and only show it once it has loaded
+  if(!quiet)$("modal").style.display="flex";
+  $("frame").srcdoc="<body style='background:#000'>";
+  try{
+    const dir=s.path.includes("/")?s.path.slice(0,s.path.lastIndexOf("/")+1):"";
+    const base=`<base href="https://cdn.jsdelivr.net/gh/${slug(s.repo)}@${CDN_REF}/${dir}">`;
+    html=await (await get(s.repo,s.path)).text();
+    $("frame").onload=()=>{$("frame").onload=null;if(quiet)$("modal").style.display="flex";if(done)done();if(peerId)$("frame").contentWindow.postMessage({type:"connect",id:peerId},"*")};
+    $("frame").srcdoc=base+POLY+html;
+  }catch(e){
+    if(fail){fail();return}
+    $("frame").srcdoc="<body style='background:#000;color:#1a2a6c;font:20px monospace'>404";if(done)done();
   }
-  const c=document.createElement("canvas"); c.width=dw; c.height=th;
-  const x=c.getContext("2d"); x.imageSmoothingQuality="high"; x.drawImage(src,0,0,dw,th);
+}
+
+// ---- smooth image scaling (anti-aliasing) ----
+// browsers look pixelated/blurry when a big photo is squashed into a small box in one go.
+// so we shrink images ourselves in half-size steps (smooth), to 2x the size they're shown at.
+// only used for images on this page (covers + news), never for the apps loaded in the iframe.
+const loadImgEl=(u,cors)=>new Promise(res=>{const im=new Image();if(cors)im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=u});
+async function thumbFrom(im,dw){
+  if(im.naturalWidth<=dw)return null;
+  let src=im,cw=im.naturalWidth,ch=im.naturalHeight;
+  const th=Math.round(dw*ch/cw);
+  while(cw/2>dw){
+    const c=document.createElement("canvas");c.width=cw=Math.round(cw/2);c.height=ch=Math.round(ch/2);
+    const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(src,0,0,cw,ch);src=c;
+  }
+  const c=document.createElement("canvas");c.width=dw;c.height=th;
+  const x=c.getContext("2d");x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(src,0,0,dw,th);
   const b=await new Promise(r=>c.toBlob(r,"image/png"));
   return b?URL.createObjectURL(b):null;
 }
-function preload(name){
-  if(loading.has(name)) return loading.get(name);
-  const urls = /^https?:\/\//i.test(name) ? [name] : [raw(IMG_DIR+"/"+name), cdn(IMG_DIR+"/"+name)];
-  const pr = (async()=>{
-    for(const u of urls){
-      let im = await loadImg(u,true), thumb=null;
-      if(im){ try{thumb=await makeThumb(im)}catch{} }
-      else im = await loadImg(u,false);      // no CORS: still show it, just unscaled
-      if(im&&im.naturalWidth){const r={src:u,thumb:thumb||u,w:im.naturalWidth,h:im.naturalHeight};ready.set(name,r);return r}
-    }
-    ready.set(name,null);return null;
-  })();
-  loading.set(name,pr);return pr;
+// tries each url; returns {src:original url, thumb:smoothed url (or the original)} or null
+async function smoothSrc(urls,dw){
+  for(const u of urls){
+    let im=await loadImgEl(u,true),t=null;
+    if(im){try{t=await thumbFrom(im,dw)}catch{}}
+    else im=await loadImgEl(u,false); // no CORS: still show it, just unscaled
+    if(im&&im.naturalWidth)return{src:u,thumb:t||u,w:im.naturalWidth,h:im.naturalHeight};
+  }
+  return null;
 }
 
-function buildPost(p){
-  const d = document.createElement("div"); d.className="post";
-  let h = "";
-  if(p.title) h += `<h2>${esc(p.title)}</h2>`;
-  if(p.date) h += `<div class="date">${esc(p.date)}</div>`;
-  if(p.text) h += `<div class="body">${linkify(p.text)}</div>`;
-  d.innerHTML = h;
-  const list = namesOf(p).map(n=>ready.get(n)).filter(Boolean);
-  if(list.length){
-    const w = document.createElement("div"); w.className="pics";
-    list.forEach(info=>{
-      const a = document.createElement("a"); a.className="pic";
-      const pw = Math.min(300, info.w);
-      const ph = Math.min(420, pw*info.h/info.w);
-      a.style.width = pw+"px";
-      a.style.height = Math.max(1,Math.round(ph/LINE))*LINE+"px"; // keep text on the ruled lines
-      const im = document.createElement("img"); im.alt=""; im.src=info.thumb;
-      a.appendChild(im);
-      a.onclick=()=>{const lb=$("lb");lb.firstElementChild.src=info.src;lb.style.display="flex"};
-      w.appendChild(a);
+function wireImg(img,s){
+  const urls=[`https://cdn.jsdelivr.net/gh/${slug(s.repo)}@${CDN_REF}/${s.cover}`,`https://raw.githubusercontent.com/${slug(s.repo)}/refs/heads/${BRANCH}/${s.cover}`];
+  const z=parseFloat(s.zoom)||2.5; // the cover is shown ~200px wide, then zoomed by z
+  smoothSrc(urls,Math.round(200*z*2)).then(r=>{if(r)img.src=r.thumb;else if(img.parentNode)img.parentNode.remove()});
+}
+
+function zoomLoad(fo,s){
+  const pic=fo.querySelector(".pic img");
+  const r=(pic?pic.parentNode:fo).getBoundingClientRect();
+  const z=document.createElement("div");z.id="zoom";
+  z.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:15px`;
+  if(pic){const im=document.createElement("img");im.src=pic.currentSrc||pic.src;z.appendChild(im)}else z.className="plain";
+  const ld=document.createElement("div");ld.className="ld";ld.textContent="loading...";z.appendChild(ld);
+  document.body.appendChild(z);
+  z.getBoundingClientRect();
+  z.style.left=z.style.top="0";z.style.width="100vw";z.style.height="100vh";z.style.borderRadius="0";
+  const t0=Date.now(),min=1500+Math.random()*800; // stay on the image 1.5-2.3s
+  setTimeout(()=>load(s,null,()=>{setTimeout(()=>{z.style.opacity="0";setTimeout(()=>z.remove(),400)},Math.max(0,min-(Date.now()-t0)))}),650); // start loading once the image is full screen
+}
+
+function row(s){
+  const fo=document.createElement("div");fo.className="folder";
+  fo.innerHTML=`<span class="pic"><img alt=""></span><b>${esc(clean(s.name))}</b>`;
+  if(s.zoom)fo.querySelector(".pic").style.setProperty("--z",s.zoom);
+  wireImg(fo.querySelector("img"),s);
+  fo.onclick=()=>zoomLoad(fo,s);
+  fo._s=s;
+  return fo;
+}
+
+function render(){
+  $("cab").innerHTML="";
+  sites.filter(s=>!isOld(s)).forEach(s=>$("cab").appendChild(row(s)));
+  $("oldlist").innerHTML="";
+  const olds=sites.filter(isOld);
+  olds.forEach(s=>$("oldlist").appendChild(row(s)));
+  $("oldbtn").style.display=olds.length?"":"none";
+  updateChatLinks(true);
+}
+
+// flip the sheet over: the main page is the front, the chat page is the back of the same piece of paper
+// scale the whole sheet so all of it fits on screen
+function fit(){
+  const f=$("fit"),W=780;
+  f.style.zoom="";f.style.transform="";   // measure at real size
+  const H=f.offsetHeight;
+  const s=Math.min((innerWidth-24)/W,(innerHeight-48)/H,1.3);
+  // zoom re-renders everything at the real size (sharp); transform:scale shrinks a flat bitmap (blurry)
+  if(CSS.supports("zoom","1"))f.style.zoom=s;
+  else f.style.transform="scale("+s+")";
+  $("fitbox").style.width=W*s+"px";$("fitbox").style.height=H*s+"px";
+}
+new ResizeObserver(fit).observe($("fit"));
+addEventListener("resize",fit);
+document.fonts&&document.fonts.ready.then(fit);
+fit();
+
+let ang=0,curMode="";
+function turn(toPeers,mode){
+  const p=$("paper");
+  if(p.classList.contains("peers")===toPeers)return;
+  p.classList.toggle("peers",toPeers);
+  if(toPeers)curMode=mode;
+  ang+=toPeers?(mode==="news"?180:-180):(curMode==="old"?180:-180);$("sheet").style.transform="rotateY("+ang+"deg)"; // opening: chat/old flip left, news flips right. closing: news and old stuff retrace their turn, chat keeps going left
+  if(toPeers)setMode(mode);
+}
+// fill the back page for "chat", "old" or "news"
+function setMode(mode){
+  const o=mode==="old", n=mode==="news";
+  $("peerpage").classList.toggle("nw",n);   // news page: back button on the right
+  $("back").textContent=n?"back \u2192":"\u2190 back";   // arrow points toward the page edge on news
+  $("pt").textContent=o?"OLD STUFF":n?"NEWS":"CHAT WITH SOMEONE";
+  $("live").style.display=(o||n)?"none":"";
+  $("oldlist").style.display=o?"block":"none";
+  $("news").style.display=n?"block":"none";
+  if(n){$("news").scrollTop=0;loadNews()}
+  else if(!o){$("live").innerHTML="<div class='hd'>looking...</div>";showLive()}
+}
+$("back").onclick=()=>turn(false);
+$("oldbtn").onclick=()=>turn(true,"old");
+$("newsbtn").onclick=()=>turn(true,"news");
+
+// ---- live peers (from the text chat) ----
+const TOPIC = "jon-signal-7f3k2q9x";   // must match TOPIC in WebRTC-Text.html
+
+const ID_OK = /^[A-Za-z0-9]{1,16}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const peersSeen = {};   // id -> last announce time (ms)
+const EXPIRE = 35000;   // fallback if a leave message never arrives
+
+function startStream(){
+  const es = new EventSource(`https://ntfy.sh/${TOPIC}/sse?since=2m`);
+  es.onmessage = e => {
+    try{
+      const m = JSON.parse(e.data);
+      if(m.event!=="message") return;
+      if(m.message.startsWith("leave:")) delete peersSeen[m.message.slice(6)];
+      else if(ID_OK.test(m.message)) peersSeen[m.message] = m.time*1000;
+      showLive();
+    }catch{}
+  };
+}
+
+const onlineIds = () => {const now=Date.now();return Object.keys(peersSeen).filter(id=>now-peersSeen[id]<EXPIRE)};
+
+// "chat with someone" only shows while someone is online: under the chat app on the front, and at the bottom of old stuff
+let linkOn=null;
+function updateChatLinks(force){
+  const on=!!chatSite()&&onlineIds().length>0;
+  if(!force&&on===linkOn)return;
+  linkOn=on;
+  document.querySelectorAll(".clink").forEach(e=>e.remove());
+  if(!on)return;
+  const mk=fn=>{const cl=document.createElement("div");cl.className="chatlink clink";cl.textContent="chat with someone";cl.onclick=fn;return cl};
+  const c=chatSite();
+  const fr=[...$("cab").children].find(e=>e._s===c);
+  if(fr)fr.after(mk(()=>turn(true,"chat")));
+  if($("oldlist").children.length)$("oldlist").appendChild(mk(()=>setMode("chat"))); // already on the back page: just switch it to the chat view
+}
+
+function showLive(){
+  const ids = onlineIds();
+  const box = $("live");
+  box.innerHTML = "<div class='hd'>" + (ids.length ? "ONLINE NOW (click to chat)" : "nobody online right now") + "</div>";
+  ids.forEach(id=>{
+    const d = document.createElement("div");
+    d.className = "folder";
+    d.innerHTML = `<b>${esc(id.split("-")[0])}</b>`;
+    d.onclick = () => { const c = chatSite(); if(c) load(c,id); else navigator.clipboard.writeText(id).catch(()=>{}); };
+    box.appendChild(d);
+  });
+  updateChatLinks();
+}
+
+// ---- news (remade natively on the back of the sheet) ----
+const NEWS_REPO = "https://github.com/xenotech-x/news";
+const NEWS_JSON = "news.json";   // list of posts, or {"posts":[...]}; newest first
+const NEWS_IMG = "imgs";         // images live in <repo>/imgs/
+const nesc = t => String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const linkify = t => nesc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g,"<br>");
+const newsUrls = n => /^https?:\/\//i.test(n) ? [n] : [
+  `https://raw.githubusercontent.com/${slug(NEWS_REPO)}/refs/heads/${BRANCH}/${NEWS_IMG}/${n}`,
+  `https://cdn.jsdelivr.net/gh/${slug(NEWS_REPO)}@${CDN_REF}/${NEWS_IMG}/${n}`];
+
+const isVid=n=>/\.(mp4|webm)$/i.test(n);
+// tries each url until one loads as a video; returns {src,w,h} or null
+async function probeVid(urls){
+  for(const u of urls){
+    const r=await new Promise(res=>{const v=document.createElement("video");v.preload="metadata";v.muted=true;v.onloadedmetadata=()=>res(v.videoWidth?{src:u,w:v.videoWidth,h:v.videoHeight}:null);v.onerror=()=>res(null);v.src=u});
+    if(r)return r;
+  }
+  return null;
+}
+
+function newsPost(p){
+  const d=document.createElement("div");d.className="np";
+  let h="";
+  if(p.title)h+=`<h2>${nesc(p.title)}</h2>`;
+  if(p.date)h+=`<div class="date">${nesc(p.date)}</div>`;
+  if(p.text)h+=`<div class="body">${linkify(p.text)}</div>`;
+  d.innerHTML=h;
+  const names=[].concat(p.img||[],p.imgs||[]).filter(Boolean);
+  if(names.length){
+    const w=document.createElement("div");w.className="npics";
+    names.forEach(n=>{
+      const a=document.createElement("a");a.className="npic";
+      if(isVid(n)){
+        w.appendChild(a);a.style.cursor="default";
+        probeVid(newsUrls(n)).then(r=>{
+          if(!r){a.remove();return}
+          const pw=Math.min(300,r.w),ph=Math.min(420,pw*r.h/r.w);
+          a.style.width=pw+"px";
+          a.style.height=Math.max(1,Math.round(ph/35.5))*35.5+"px";
+          const v=document.createElement("video");
+          v.src=r.src;v.controls=true;v.muted=true;v.playsInline=true;v.preload="metadata";
+          a.appendChild(v);
+        });
+        return;
+      }
+      const im=document.createElement("img");im.alt="";
+      a.appendChild(im);w.appendChild(a);
+      smoothSrc(newsUrls(n),600).then(r=>{
+        if(!r){a.remove();return}
+        const pw=Math.min(300,r.w),ph=Math.min(420,pw*r.h/r.w);   // keep the picture's real shape (no cropping)
+        a.style.width=pw+"px";
+        a.style.height=Math.max(1,Math.round(ph/35.5))*35.5+"px"; // snap to the ruled lines
+        im.src=r.thumb;
+        a.onclick=()=>{const lb=$("lb");lb.firstElementChild.src=r.src;lb.style.display="flex"}; // full-size original
+      });
     });
     d.appendChild(w);
   }
   return d;
 }
 
-// ---- pages ----
-const mk = el => ({el,feed:el.querySelector(".feed"),prev:el.querySelector(".prev"),next:el.querySelector(".next"),cnt:el.querySelector(".cnt")});
-const faces = [mk($("fa")), mk($("fb"))];
-let posts=[], pages=[[]], cur=0, vis=0, ang=0, busy=false, statusText="loading...", last="";
-
-function fill(f,i){
-  const pg = pages[i]||[];
-  f.feed.innerHTML=""; f.feed.scrollTop=0;
-  if(!pg.length) f.feed.innerHTML = `<div class="status">${esc(statusText||"nothing yet.")}</div>`;
-  pg.forEach(p=>f.feed.appendChild(buildPost(p)));
-  f.prev.style.display = i>0 ? "" : "none";
-  f.next.style.display = i<pages.length-1 ? "" : "none";
-  f.cnt.textContent = pages.length>1 ? `  -  page ${i+1} of ${pages.length}` : "";
-}
-const draw = () => fill(faces[vis],cur);
-
-async function paginate(){
-  await Promise.all(posts.flatMap(namesOf).map(preload));
-  if(document.fonts) await document.fonts.ready;
-  const m = $("measure"), cap = 1010-30-88.5-50; // page height minus padding and header
-  pages = [[]]; let used = 0;
-  posts.forEach(p=>{
-    m.innerHTML=""; const el=buildPost(p); m.appendChild(el);
-    const h = el.offsetHeight;
-    if(used>0 && used+h>cap){pages.push([]);used=0}
-    pages[pages.length-1].push(p); used += h+GAP;
-  });
-  m.innerHTML="";
-  if(cur>pages.length-1) cur=pages.length-1;
-  draw();
-}
-
-function go(d){
-  const n = cur+d;
-  if(busy||n<0||n>=pages.length) return;
-  busy=true;
-  fill(faces[1-vis],n);                 // put the next page on the hidden side
-  ang-=180; $("sheet").style.transform="rotateY("+ang+"deg)"; // always same direction
-  vis=1-vis; cur=n;
-  setTimeout(()=>busy=false,900);
-}
-faces.forEach(f=>{f.prev.onclick=()=>go(-1);f.next.onclick=()=>go(1)});
-addEventListener("keydown",e=>{
-  if(e.key==="ArrowRight")go(1);
-  else if(e.key==="ArrowLeft")go(-1);
-  else if(e.key==="Escape")$("lb").style.display="none";
-});
-$("lb").onclick=()=>{$("lb").style.display="none"};
-
-async function refresh(){
+let newsLast="";
+async function loadNews(){
+  const box=$("newsfeed");
+  if(!newsLast)box.innerHTML="<div class='hd'>loading...</div>";
   try{
-    const d = await getJSON();
-    const list = Array.isArray(d) ? d : (d.posts||[]);
-    const sig = JSON.stringify(list);
-    if(sig===last) return;
-    last = sig; posts = list; statusText="";
-    await paginate();
-  }catch(e){
-    if(!last){statusText="Failed to load news.json";pages=[[]];draw()}
-  }
+    const d=await (await get(NEWS_REPO,NEWS_JSON)).json();
+    const list=Array.isArray(d)?d:(d.posts||[]);
+    const sig=JSON.stringify(list);
+    if(sig===newsLast)return;
+    newsLast=sig;box.innerHTML="";
+    if(!list.length){box.innerHTML="<div class='hd'>nothing yet.</div>";return}
+    list.forEach(p=>box.appendChild(newsPost(p)));
+  }catch(e){if(!newsLast)box.innerHTML="<div class='hd'>Failed to load news.json</div>"}
+}
+$("lb").onclick=()=>{$("lb").style.display="none"};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("lb").style.display="none"});
+
+// the normal page: live peers + apps.json. only runs if index.html fails to load
+function boot(){
+  startStream(); showLive(); setInterval(showLive, 2000);
+  get(INDEX_REPO,"apps.json").then(r=>r.json()).then(d=>{sites=d.sort((a,b)=>a.name.localeCompare(b.name));render()})
+    .catch(e=>{$("cab").style.display="block";$("cab").textContent="Failed to load apps.json"});
 }
 
-// scale the whole sheet so all of it fits on screen
-function fit(){
-  const f=$("fit"),H=1010,W=780;
-  const s=Math.min((innerWidth-24)/W,(innerHeight-48)/H,1.3);
-  // zoom re-renders everything at the real size (sharp); transform:scale would shrink a flat bitmap (blurry)
-  if(CSS.supports("zoom","1")){f.style.zoom=s;f.style.transform=""}
-  else f.style.transform="scale("+s+")";
-  $("fitbox").style.width=W*s+"px";$("fitbox").style.height=H*s+"px";
+if(window.top===window){
+  // try the repo's index.html first; the paper and background show until it loads
+  load({repo:INDEX_REPO,path:"index.html"},null,null,()=>{$("modal").style.display="none";boot()},true);
+}else{
+  // already inside the iframe: don't load ourselves again, just run normally
+  $("modal").style.display="none";
+  boot();
 }
-new ResizeObserver(fit).observe($("fit"));
-addEventListener("resize",fit);
-document.fonts&&document.fonts.ready.then(()=>{fit();if(last)paginate()});
-fit(); draw(); refresh(); setInterval(refresh,REFRESH_MS);
 </script></body></html>
