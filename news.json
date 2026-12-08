@@ -1,6 +1,11 @@
 [
   {
     "title": "Update",
+    "date": "12/7/26",
+    "text": "Added multi-page support to news section of The Last Stand.\nOptimized game loading on GX-GamesCrack X for faster speed and game compatiblity.\nNot important to any of you. But I have spent over 30 Hours on The Last Stand and it's content. And the only feedback I have recived is how ass the site is. While it's not perfect, I'm trying. Beleive it or not I have a life beoyond my computer"
+  },
+  {
+    "title": "Update",
     "date": "12/3/26",
     "text": "Made it easier for myself to add things and customize The Last Stand remotley.\nCreated WebChat. The Sucsessor to Signal RTC."
   },
