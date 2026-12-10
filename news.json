@@ -1,6 +1,11 @@
 [
   {
     "title": "Update",
+    "date": "12/10/26",
+    "text": "Made it harder for people to overload WebChat"
+  },
+  {
+    "title": "Update",
     "date": "12/9/26",
     "text": "Updated WebChat to allow larger text messages, show it's remaining storage and say peoples server role\nUpdated GX-GamesCrack-X to 3.1, fixed an issue with Unity games not loading because of indexDB which broke last update"
   },
