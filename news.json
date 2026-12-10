@@ -1,8 +1,13 @@
 [
   {
     "title": "Update",
+    "date": "12/9/26",
+    "text": "Updated WebChat to allow larger text messages, show it's remaining storage and say peoples server role\nUpdated GX-GamesCrack-X to 3.1, fixed an issue with Unity games not loading because of indexDB which broke last update"
+  },
+  {
+    "title": "Update",
     "date": "12/7/26",
-    "text": "Added multi-page support to news section of The Last Stand.\nOptimized game loading on GX-GamesCrack X for faster speed and game compatiblity.\n \nNot important to any of you. But I have spent over 30 Hours on The Last Stand and it's content. The only feedback I have received is about how ass the site is. While it's not perfect, and I could sit down and patch every game within a weekend. I don't because I have this thing called a life, and believe it or not. It spans beyond my computer."
+    "text": "Added multi-page support to news section of The Last Stand.\nOptimized game loading on GX-GamesCrack X for faster speed and game compatiblity.\n \nNot important to any of you. But I have spent over 30 Hours on The Last Stand and it's content. The only feedback I have received is about how ass the site is. While it's not perfect, and I could sit down and patch every game within a weekend. I don't because I have this thing called a life, and believe it or not. It spans beyond my computer.\nI just want someone to say thank you..."
   },
   {
     "title": "Update",
