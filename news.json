@@ -1,6 +1,11 @@
 [
   {
     "title": "Update",
+    "date": "12/12/26",
+    "text": "Fixed SessionStorage and patched unity loaders on GX-GamesCrack X.\nBudget gaming PC price drop. Now 450$"
+  },
+  {
+    "title": "Update",
     "date": "12/10/26",
     "text": "Made it harder for people to overload WebChat.\nUpdated GX-GamesCrack X to 3.2, fixed bitlife because people were compaining."
   },
