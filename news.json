@@ -1,5 +1,10 @@
 [
   {
+    "title": "WebChat",
+    "date": "12/16/26",
+    "text": "Gave WebChat a backup server incase one goes down."
+  },
+  {
     "title": "Polytuff",
     "date": "12/14/26",
     "text": "Updated GX-GamesCrack X to 4.1, created multiplayer for polytrack. also fixed escape roads"
